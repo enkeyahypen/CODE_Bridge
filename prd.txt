@@ -1,0 +1,914 @@
+# CODE BRIDGE
+### Product Requirements Document (PRD)
+**Version:** 1.0  
+**Product Type:** Educational Programming Platform  
+**Release:** MVP / Version 1.0  
+**Primary Audience:** Individual Users — Programming Students
+
+---
+
+# 1. Executive Summary
+
+## 1.1 Product Overview
+
+Code Bridge is an educational programming platform designed to help students understand, compare, and implement programming concepts across different programming languages.
+
+The platform allows users to write a program in one language and independently implement the same functionality in another language. Code Bridge analyzes both implementations, identifies syntactical and logical errors, compares their underlying structures, and provides explanations and hints to help students correct their code.
+
+Unlike conventional code translators, Code Bridge emphasizes learning through active problem-solving.
+
+Students are encouraged to attempt their own implementations before receiving an automatically generated translation.
+
+## 1.2 Product Tagline
+
+**Code Bridge — Learn. Compare. Understand.**
+
+## 1.3 Core Product Philosophy
+
+Code Bridge follows three principles:
+
+1. **Learn:** Encourage students to understand programming concepts rather than memorize syntax.
+2. **Compare:** Demonstrate how the same programming logic can be expressed across different languages.
+3. **Understand:** Explain mistakes, identify differences, and provide progressive hints.
+
+## 1.4 Core Capabilities
+
+- Cross-language code comparison.
+- AST-based code analysis.
+- Functional equivalence verification.
+- Inline error detection.
+- Rule-based explanations and hints.
+- Side-by-side code execution.
+- Controlled code translation.
+- Language-specific concept mapping.
+
+---
+
+# 2. Problem Statement
+
+Students learning multiple programming languages frequently struggle with translating programming concepts from one language to another.
+
+For example, a student familiar with Java may understand loops, functions, and arrays but struggle to implement the same concepts in Python.
+
+Existing solutions often provide the correct implementation immediately without helping students understand their mistakes.
+
+This creates several problems:
+
+- Students become dependent on generated solutions.
+- Language-specific differences remain unclear.
+- Logical errors are difficult to identify.
+- Students struggle to understand equivalent programming constructs.
+- Learning becomes focused on obtaining answers rather than understanding concepts.
+
+Code Bridge addresses these problems by creating an interactive environment where students can independently implement, compare, execute, and understand code across programming languages.
+
+---
+
+# 3. Target Audience
+
+## 3.1 Primary Audience: Individual Users
+
+Code Bridge will initially focus on individual programming students.
+
+### User Personas
+
+**Persona 1: Programming Beginner**
+
+- Learning their first programming language.
+- Needs explanations of basic syntax and constructs.
+- Benefits from hints and guided error correction.
+
+**Persona 2: Intermediate Programmer**
+
+- Familiar with one or more programming languages.
+- Wants to understand equivalent implementations.
+- Needs help identifying logical and structural differences.
+
+**Persona 3: DSA Learner**
+
+- Practices algorithms and data structures.
+- Wants to implement the same algorithm in different languages.
+- Needs to verify whether implementations produce equivalent results.
+
+**Persona 4: Advanced Student**
+
+- Familiar with multiple programming languages.
+- Wants to compare program structures and execution behavior.
+- Benefits from detailed AST and semantic analysis.
+
+## 3.2 Secondary Audience: Businesses
+
+Business users are not part of the initial MVP.
+
+Potential future applications include:
+- Code migration.
+- Cross-language code analysis.
+- Developer education.
+- Legacy code understanding.
+
+---
+
+# 4. Product Scope
+
+## 4.1 MVP Scope
+
+The MVP will include:
+
+| Feature | Description |
+|---|---|
+| Authentication | User registration and login |
+| Onboarding | Collect programming experience and learning preferences |
+| Personalized Dashboard | Display relevant features and recommendations |
+| Language Selection | Support four programming languages |
+| Code Editor | Interactive code editor with syntax highlighting |
+| Code Verification | Compare two implementations |
+| AST Processing | Parse and analyze source code |
+| Structural Comparison | Identify equivalent programming constructs |
+| Error Detection | Identify syntax and logical discrepancies |
+| Inline Error Highlighting | Highlight errors at their respective locations |
+| Explanation Engine | Explain why an implementation is incorrect |
+| Hint System | Provide progressive hints without immediately revealing answers |
+| Code Execution | Execute both implementations using identical test cases |
+| Custom Test Cases | Allow users to provide their own inputs |
+| Default Test Cases | Provide predefined test cases |
+| Code Translation | Generate an equivalent implementation |
+| Translation History | Store previous verification and translation results |
+| Download | Download translated code |
+| Concept Mapping | Explain language-specific differences |
+
+## 4.2 Future Scope
+
+The following features are excluded from Version 1:
+
+- Gamification and achievement systems.
+- Correctness scores and leaderboards.
+- File uploads.
+- Multiple saved workspaces.
+- Repository-level code translation.
+- Advanced code optimization.
+- Business and enterprise accounts.
+- Guest access.
+- Advanced AI-powered features.
+
+AI-powered suggestions and LLM integration are not part of the current product direction.
+
+---
+
+# 5. Supported Programming Languages
+
+The initial release will support:
+
+1. Java
+2. Python
+3. C++
+4. JavaScript
+
+The system should be designed so additional programming languages can be introduced without significantly modifying the existing architecture.
+
+## 5.1 Supported Programming Constructs
+
+The platform should progressively support:
+
+- Variables and data types.
+- Arithmetic and logical expressions.
+- Conditional statements.
+- Loops and iterations.
+- Functions and methods.
+- Arrays and lists.
+- Collections.
+- Recursion.
+- Classes and objects.
+- Object-oriented programming.
+- Common data structures.
+- Common algorithms.
+
+Each construct should have corresponding language mappings and explanation rules.
+
+---
+
+# 6. Primary User Journey
+
+## 6.1 Application Flow
+
+The proposed application flow is:
+
+1. Splash Screen.
+2. User Authentication.
+3. Onboarding Questionnaire.
+4. Personalized Dashboard.
+5. Select Source Language.
+6. Select Target Language.
+7. Enter Reference Code.
+8. Write Target Implementation.
+9. Verify Code.
+10. View Errors and Explanations.
+11. Correct Errors.
+12. Verify Again.
+13. Unlock Translation When Eligible.
+14. View Results.
+15. Save Results to History.
+
+## 6.2 Splash Screen
+
+The splash screen will introduce Code Bridge.
+
+Components:
+- Code Bridge logo.
+- Product name.
+- Tagline.
+- Loading animation.
+- Navigation to authentication.
+
+## 6.3 Authentication
+
+Initial functionality:
+- Sign up.
+- Login.
+- Password recovery.
+- Session management.
+
+Authentication will be implemented using Supabase Auth.
+
+Guest access is excluded from the initial release.
+
+## 6.4 Onboarding Questionnaire
+
+The onboarding questionnaire will personalize the dashboard.
+
+Questions:
+
+1. What is your programming experience?
+   - Beginner.
+   - Intermediate.
+   - Advanced.
+
+2. Which programming languages do you know?
+
+3. Which programming languages are you currently learning?
+
+4. What is your primary reason for using Code Bridge?
+   - Learning programming.
+   - Practicing DSA.
+   - Understanding programming concepts.
+   - Comparing implementations.
+   - Academic coursework.
+
+5. What topics are you currently studying?
+   - Programming fundamentals.
+   - Object-oriented programming.
+   - Data structures.
+   - Algorithms.
+   - Advanced programming concepts.
+
+## 6.5 Personalized Dashboard
+
+All users will share the same dashboard architecture.
+
+However, dashboard recommendations, shortcuts, and featured content will vary based on onboarding responses.
+
+Examples:
+
+- Beginners receive programming fundamentals and guided learning suggestions.
+- Intermediate users receive code comparison and debugging suggestions.
+- DSA learners receive algorithm-related exercises.
+- Advanced users receive structural comparison features.
+
+---
+
+# 7. Code Workspace
+
+The code workspace is the primary working environment.
+
+## 7.1 Layout
+
+The interface will use a side-by-side editor layout.
+
+**Left Panel: Reference Implementation**
+- Source language selector.
+- Monaco code editor.
+- Reference code.
+
+**Right Panel: Student Implementation**
+- Target language selector.
+- Monaco code editor.
+- Student-written code.
+
+**Workspace Controls:**
+- Verify Code.
+- Translate Code.
+- Run Code.
+
+**Additional Components:**
+- Test case input.
+- Execution output.
+- Explanation panel.
+- Error indicators.
+- Language-specific concept comparison.
+
+## 7.2 Error Presentation
+
+Errors must be highlighted directly within the relevant editor.
+
+The system should:
+- Highlight the incorrect line.
+- Identify the error category.
+- Explain why the implementation is incorrect.
+- Provide hints.
+- Allow students to modify their implementation.
+
+Errors should not be presented exclusively in a separate bottom panel.
+
+---
+
+# 8. Core Feature Requirements
+
+## 8.1 Code Verification
+
+The student provides:
+- Reference implementation.
+- Source programming language.
+- Target programming language.
+- Their own implementation.
+
+The system analyzes both programs and determines whether they exhibit equivalent behavior for the tested inputs.
+
+Verification should include:
+- Syntax validation.
+- AST parsing.
+- Structural comparison.
+- Language-specific construct mapping.
+- Execution-based testing.
+- Output comparison.
+
+## 8.2 Error Detection
+
+The system should identify:
+
+- Syntax errors.
+- Missing statements.
+- Incorrect operators.
+- Incorrect conditions.
+- Incorrect loops.
+- Variable-related errors.
+- Function-related errors.
+- Data structure mismatches.
+- Logical discrepancies.
+- Differences in program behavior.
+
+Not every semantic error can be detected through AST comparison alone. Execution-based testing and additional static analysis must supplement structural analysis.
+
+## 8.3 Explanation Engine
+
+The explanation engine must operate without LLMs.
+
+It will use:
+- Predefined language mappings.
+- Rule-based explanations.
+- AST analysis.
+- Error classification.
+- Programming construct databases.
+- Prewritten hints.
+
+Example:
+
+Java:
+`System.out.println("Hello");`
+
+Python:
+`print("Hello")`
+
+Explanation:
+
+Both statements display text in the console. Java uses `System.out.println()`, whereas Python uses the built-in `print()` function.
+
+## 8.4 Hint System
+
+Hints should progressively reveal information.
+
+Example:
+
+Incorrect implementation:
+```python
+for i in range(1, 5):
+    print(i)
+```
+
+Expected behavior:
+```python
+for i in range(5):
+    print(i)
+```
+
+Possible hints:
+
+Hint 1: Check the starting value of your loop.
+
+Hint 2: Compare the number of iterations with the reference implementation.
+
+Hint 3: Python's range function excludes its upper boundary.
+
+The system should avoid immediately revealing the complete solution.
+
+## 8.5 Translation Mechanism
+
+Code translation is designed as a learning-oriented feature.
+
+Translation should become available when either:
+
+1. The student successfully corrects at least one previously identified error.
+2. The student completes five unsuccessful verification attempts.
+
+The five-attempt rule prevents students from immediately accessing the complete answer while ensuring they are not permanently blocked.
+
+The system must track verification attempts and previously identified errors.
+
+The Translate Code button should remain disabled until one of these conditions is satisfied.
+
+## 8.6 Successful Verification
+
+When both implementations are determined to be equivalent for the tested cases:
+
+1. Display language-specific differences.
+2. Explain equivalent programming constructs.
+3. Display execution results.
+4. Declare the implementations functionally equivalent for the tested cases.
+
+Example:
+
+| Java | Python |
+|---|---|
+| System.out.println() | print() |
+| int i = 0 | i = 0 |
+| for (int i = 0; ...) | for i in range(...) |
+
+## 8.7 Code Execution
+
+Both implementations must be executed using the same test cases.
+
+The system should compare:
+
+- Standard output.
+- Standard error.
+- Runtime errors.
+- Execution success or failure.
+- Relevant execution behavior.
+
+Users should have access to:
+
+**Default Test Cases**
+- Predefined inputs.
+- Standard test scenarios.
+- Edge cases where applicable.
+
+**Custom Test Cases**
+- User-provided input.
+- Execution against both implementations.
+- Side-by-side output comparison.
+
+Code execution must happen inside isolated environments.
+
+---
+
+# 9. Functional Requirements
+
+The following requirements define what the system must do.
+
+| ID | Functional Requirement | Priority |
+|---|---|---|
+| FR-001 | Users must be able to register and log in. | P0 |
+| FR-002 | Users must complete onboarding. | P0 |
+| FR-003 | Dashboard content must reflect onboarding preferences. | P0 |
+| FR-004 | Users must select source and target languages. | P0 |
+| FR-005 | The editor must support syntax highlighting. | P0 |
+| FR-006 | Users must enter reference code. | P0 |
+| FR-007 | Users must enter their own implementation. | P0 |
+| FR-008 | The system must parse supported languages into ASTs. | P0 |
+| FR-009 | The system must compare program structures. | P0 |
+| FR-010 | The system must execute both implementations. | P0 |
+| FR-011 | The system must support default test cases. | P0 |
+| FR-012 | The system must support custom test cases. | P0 |
+| FR-013 | The system must compare execution outputs. | P0 |
+| FR-014 | Errors must be highlighted inline. | P0 |
+| FR-015 | The system must explain identified errors. | P0 |
+| FR-016 | The system must provide progressive hints. | P0 |
+| FR-017 | The system must track verification attempts. | P0 |
+| FR-018 | The translation feature must follow unlocking rules. | P0 |
+| FR-019 | The system must generate target-language code. | P0 |
+| FR-020 | The system must display language-specific differences. | P0 |
+| FR-021 | The system must display verification results. | P0 |
+| FR-022 | Users must be able to copy and download code. | P0 |
+| FR-023 | The system must save translation and verification history. | P0 |
+| FR-024 | The system must retrieve predefined language explanations. | P0 |
+
+---
+
+# 10. Non-Functional Requirements
+
+## 10.1 Performance
+
+- The interface should remain responsive during code editing.
+- Parsing should be performed efficiently.
+- Code execution should have configurable time limits.
+- Long-running operations should provide loading indicators.
+- Execution requests should not block unrelated users.
+
+## 10.2 Security
+
+- User-submitted code must never execute directly on the main application server.
+- Docker execution environments must be isolated.
+- Containers must have CPU, memory, and execution-time limits.
+- Network access should be disabled by default.
+- Containers should not have privileged access.
+- Temporary execution environments should be destroyed after completion.
+- Authentication credentials must be protected.
+
+## 10.3 Scalability
+
+The architecture should support:
+- Additional programming languages.
+- Additional language mappings.
+- More users.
+- More test cases.
+- Future educational features.
+
+## 10.4 Reliability
+
+- Failed execution must not count as an unsuccessful learning attempt.
+- Parsing failures must provide meaningful error messages.
+- Database failures must not silently erase user history.
+- The application should handle unsupported syntax gracefully.
+
+---
+
+# 11. Technical Architecture
+
+## 11.1 Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React |
+| Frontend Framework | Vite |
+| Styling | Tailwind CSS |
+| Code Editor | Monaco Editor |
+| Frontend Deployment | Vercel Hobby |
+| Backend | Python |
+| Backend Framework | FastAPI |
+| AST Parsing | Tree-sitter |
+| Structural Analysis | Custom AST Comparison Engine |
+| Execution | Docker |
+| Database | PostgreSQL |
+| Authentication | Supabase Auth |
+| Version Control | Git and GitHub |
+
+All application dependencies should use free or open-source technologies wherever possible.
+
+## 11.2 Backend Architecture
+
+The backend should be organized into independent modules:
+
+1. Authentication Module.
+2. User Profile Module.
+3. Language Management Module.
+4. Code Parsing Module.
+5. AST Analysis Module.
+6. Structural Comparison Module.
+7. Test Case Management Module.
+8. Code Execution Module.
+9. Error Detection Module.
+10. Explanation Engine.
+11. Translation Engine.
+12. History Management Module.
+
+## 11.3 AST Comparison Architecture
+
+Directly comparing ASTs from different programming languages is insufficient because language grammars and syntax structures differ.
+
+Code Bridge should use an intermediate representation.
+
+Proposed architecture:
+
+Source Code
+↓
+Language-Specific Parser
+↓
+AST Generation
+↓
+AST Normalization
+↓
+Language-Neutral Intermediate Representation
+↓
+Structural and Semantic Comparison
+↓
+Execution-Based Verification
+↓
+Result Generation
+
+The intermediate representation should capture relevant programming concepts such as:
+- Variables.
+- Expressions.
+- Conditions.
+- Loops.
+- Function calls.
+- Return statements.
+- Data structures.
+- Control flow.
+
+## 11.4 Explanation Engine
+
+The explanation engine will use predefined mappings.
+
+Example database structure:
+
+| Source Language | Source Construct | Target Language | Target Construct |
+|---|---|---|---|
+| Java | System.out.println | Python | print |
+| Java | ArrayList | Python | list |
+| C++ | cout | Java | System.out.println |
+| JavaScript | console.log | Python | print |
+
+Each mapping should contain:
+- Construct name.
+- Source syntax.
+- Target syntax.
+- Explanation.
+- Common mistakes.
+- Error-related hints.
+- Example implementations.
+
+No LLM or generative AI API is required.
+
+---
+
+# 12. Database Requirements
+
+The initial database should support the following entities:
+
+**Users**
+- User ID.
+- Email.
+- Authentication reference.
+- Account creation date.
+
+**User Profiles**
+- User ID.
+- Programming experience.
+- Known languages.
+- Learning languages.
+- Learning objectives.
+- Onboarding preferences.
+
+**Languages**
+- Language ID.
+- Language name.
+- Language version.
+- Parser configuration.
+
+**Verification Sessions**
+- Session ID.
+- User ID.
+- Source language.
+- Target language.
+- Reference code.
+- Student code.
+- Verification status.
+- Attempt count.
+
+**Verification Results**
+- Result ID.
+- Session ID.
+- Detected errors.
+- Comparison results.
+- Execution results.
+- Explanation references.
+
+**Test Cases**
+- Test case ID.
+- Session ID.
+- Input.
+- Expected output.
+- Actual output.
+
+**Language Mappings**
+- Mapping ID.
+- Source construct.
+- Target construct.
+- Explanation.
+- Associated hints.
+
+**Translation History**
+- Translation ID.
+- User ID.
+- Source code.
+- Translated code.
+- Source language.
+- Target language.
+- Timestamp.
+
+---
+
+# 13. API Requirements
+
+The backend should expose REST APIs through FastAPI.
+
+Proposed endpoint structure:
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /api/auth/register | Register user |
+| POST | /api/auth/login | Authenticate user |
+| GET | /api/users/profile | Retrieve user profile |
+| PUT | /api/users/profile | Update onboarding information |
+| GET | /api/languages | Retrieve supported languages |
+| POST | /api/verify | Verify implementations |
+| POST | /api/execute | Execute code |
+| POST | /api/test-cases | Submit custom test cases |
+| GET | /api/results/{id} | Retrieve verification results |
+| POST | /api/translate | Generate translated code |
+| GET | /api/history | Retrieve user history |
+| GET | /api/mappings | Retrieve language mappings |
+
+All protected endpoints must validate authentication and user permissions.
+
+---
+
+# 14. Deployment Architecture
+
+## 14.1 Frontend
+
+Deploy the React application using Vercel Hobby.
+
+## 14.2 Backend
+
+The FastAPI backend will be hosted separately.
+
+## 14.3 Database
+
+PostgreSQL will be managed through Supabase.
+
+## 14.4 Code Execution
+
+Docker-based execution must operate in an isolated environment separate from the frontend and primary backend.
+
+Proposed deployment structure:
+
+React Frontend — Vercel
+↓
+FastAPI Backend — Separate Hosting
+↓
+PostgreSQL — Supabase
+↓
+Docker Execution Service — Isolated Hosting
+
+Important: Vercel Hobby does not provide a general-purpose Docker execution environment. The execution service therefore requires separate hosting. Free hosting availability and resource limits must be evaluated before deployment.
+
+---
+
+# 15. UI/UX Requirements
+
+The application should have a clean, modern developer-oriented interface.
+
+Design priorities:
+
+- Minimal distractions.
+- Clear visual hierarchy.
+- Readable code editors.
+- Side-by-side comparison.
+- Inline error highlighting.
+- Accessible explanations.
+- Responsive layout.
+
+The interface should support both light and dark themes if feasible within the MVP.
+
+The primary workspace should prioritize code editing and comparison rather than displaying excessive information.
+
+---
+
+# 16. Testing Strategy
+
+The following testing categories are required:
+
+**Unit Testing**
+- AST parsing.
+- Language mappings.
+- Error detection.
+- Explanation rules.
+- Attempt tracking.
+
+**Integration Testing**
+- Frontend/backend communication.
+- Authentication.
+- Database operations.
+- Code execution.
+- Translation workflow.
+
+**Functional Testing**
+- Correct implementations.
+- Incorrect implementations.
+- Syntax errors.
+- Logical errors.
+- Different language constructs.
+- Custom test cases.
+
+**Security Testing**
+- Docker isolation.
+- Resource limits.
+- Unauthorized execution requests.
+- Malicious code handling.
+
+**Cross-Language Testing**
+- Java to Python.
+- Java to C++.
+- Java to JavaScript.
+- Python to Java.
+- Python to C++.
+- Python to JavaScript.
+- Remaining supported language combinations.
+
+---
+
+# 17. MVP Success Metrics
+
+The MVP will be considered successful when:
+
+1. Users can register and complete onboarding.
+2. Users can select all four supported programming languages.
+3. Users can enter code in both editors.
+4. The system can parse supported programming constructs.
+5. The system can identify structural and behavioral differences.
+6. Both implementations can execute against identical test cases.
+7. Errors can be highlighted inline.
+8. Explanations and hints are displayed correctly.
+9. The five-attempt translation rule works as expected.
+10. Users can obtain an equivalent translation.
+11. Users can view language-specific differences.
+12. Verification and translation history is saved.
+13. The application can be deployed and accessed publicly.
+
+The system should be evaluated on correctness, reliability, and educational usefulness rather than the amount of time saved through automated translation.
+
+---
+
+# 18. Future Roadmap
+
+Potential future improvements:
+
+**Version 2.0**
+- Gamification.
+- Achievement badges.
+- Learning progress tracking.
+- Correctness scores.
+- Leaderboards.
+- File uploads.
+- Multiple saved workspaces.
+- More programming languages.
+
+**Version 3.0**
+- Advanced DSA learning modules.
+- Structured programming exercises.
+- More sophisticated semantic analysis.
+- Advanced code migration.
+- Business-oriented functionality.
+
+These are possibilities rather than committed release requirements.
+
+---
+
+# 19. Product Constraints and Assumptions
+
+1. The product is initially designed for individual programming students.
+2. Four programming languages are supported in the MVP.
+3. The initial input method is copy-pasted code.
+4. File uploads are excluded.
+5. LLMs and generative AI APIs are excluded.
+6. Explanations are generated using deterministic rules and predefined mappings.
+7. Code execution must be isolated.
+8. The frontend will use Vercel Hobby.
+9. Code execution requires a separate hosting environment.
+10. Functional equivalence claims must be limited to the tested inputs and supported analysis.
+11. Gamification is not part of the initial release.
+12. The system should be modular enough to support future programming languages.
+
+---
+
+# 20. Definition of Done
+
+Code Bridge Version 1.0 is ready for release when:
+
+- Authentication works.
+- Onboarding works.
+- Personalized dashboards work.
+- All four programming languages are available.
+- The code workspace is functional.
+- AST parsing and normalization work for the supported constructs.
+- Code comparison produces meaningful results.
+- Docker execution is isolated and reliable.
+- Default and custom test cases work.
+- Inline error detection works.
+- The explanation engine provides relevant explanations.
+- Progressive hints work.
+- Translation unlocking follows the defined rules.
+- Translation output can be copied and downloaded.
+- History is saved and retrievable.
+- The application is deployed and accessible.
+
+**End of Document**
